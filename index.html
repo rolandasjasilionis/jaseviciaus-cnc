@@ -554,6 +554,11 @@ body.scrolled #calcView .calcbar .chk{padding:6px 6px;font-size:14px}
 .fsol span{display:block;margin-top:2px;font:500 12px 'IBM Plex Mono',monospace;color:var(--ink-soft);white-space:normal}
 .fmini{display:block;font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
 .fent-s{margin-top:6px}
+.fwho{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.fwho b{color:var(--ink);font-weight:600}
+.faddsol{margin-top:7px;border:1px dashed #2E7D32;background:#fff;border-radius:8px;padding:7px 10px;width:100%;font:600 14px 'Archivo',sans-serif;color:#2E7D32;cursor:pointer}
+.faddsol[hidden]{display:none}
+.fsolform{margin-top:6px}
 .fkodl{border:0;background:transparent;padding:0;font:700 13.5px 'IBM Plex Mono',monospace;color:#1F6FB5;cursor:pointer;text-decoration:underline}
 .fback{border:0;background:transparent;font:700 15px 'Archivo',sans-serif;color:var(--ink);padding:4px 2px 10px;cursor:pointer}
 .fopt{text-transform:none;letter-spacing:0;font-weight:500}
@@ -755,16 +760,23 @@ body.scrolled #calcView .calcbar .chk{padding:6px 6px;font-size:14px}
 </main>
 
 <button id="versionBtn" class="version-btn" type="button" aria-haspopup="dialog" aria-controls="versionModal">
-  <b>v1.12.0</b> · 2026-12-01
+  <b>v1.12.1</b> · 2026-12-01
 </button>
 <div id="versionModal" class="version-modal" role="dialog" aria-modal="true" aria-labelledby="versionTitle" hidden>
   <div class="version-panel">
     <div class="version-head">
       <div>
         <h2 id="versionTitle">Pakeitimų istorija</h2>
-        <p id="versionCurrent">v1.12.0 · 2026-12-01 22:00</p>
+        <p id="versionCurrent">v1.12.1 · 2026-12-01 22:15</p>
       </div>
       <button id="versionClose" class="version-close" type="button" aria-label="Uždaryti pakeitimų istoriją">&times;</button>
+    </div>
+    <div class="release">
+      <div class="release-top"><b>v1.12.1</b><time datetime="2026-12-01T22:15">2026-12-01 22:15</time></div>
+      <ul>
+        <li><b>Gedimų registras dabar bendras visiems.</b> Įrašai saugomi lentelės lape <b>„Gedimai“</b> — ką užregistruoja vienas, mato visi, kiekviename įrenginyje. Vardą ir laiką įrašo skriptas pagal prisijungimą. Ištrinti įrašą gali jo autorius arba administratorius; lentelėje eilutė lieka, tik pažymima, kas ir kada ištrynė.</li>
+        <li><b>Kas užregistravo ir kas išsprendė.</b> Prie kiekvieno įrašo matyti „Užregistravo: …“ — prisijungusio vartotojo vardas, įrašomas pačios sistemos. Jei sprendimas dar nežinomas, vėliau prie to paties įrašo galima paspausti „+ Įrašyti sprendimą“ — tada atsiranda „Sprendimą įrašė: …“ su vardu ir laiku. Sprendimų sąraše rodomas sprendimo autorius.</li>
+      </ul>
     </div>
     <div class="release">
       <div class="release-top"><b>v1.12.0</b><time datetime="2026-12-01T22:00">2026-12-01 22:00</time></div>
@@ -2334,10 +2346,15 @@ const GEDIMAI_EN = {
         qWrap=document.getElementById('fltSearch'), qEl=document.getElementById('fltQ'),
         tabsEl=document.getElementById('fltTabs'), out=document.getElementById('fltOut'),
         hint=document.getElementById('fltHint');
-  const K_ZUR='cnc_gedimu_zurnalas';
-  /* Įrašas: {id, g – kodo kortelės raktas, k – tikslus kodas, p – kas atsitiko,
-     s – kaip išspręsta, at – ISO laikas, who – vartotojas} */
-  let zur=(load(K_ZUR,[])||[]).filter(e => e && e.id && e.g && e.at);
+  /* Registras laikomas lentelės lape „Gedimai“ ir pasiekiamas per prisijungimo skriptą
+     (veiksmai gedimai / gedimas / gedimoSprendimas / gedimoTrynimas). Vardą ir laiką įrašo
+     skriptas pagal prisijungimą — naršyklė jų nesiunčia.
+     Įrašas: {id, g – kodo kortelės raktas, k – tikslus kodas, p – kas atsitiko, at – kada,
+     who – kas užregistravo; s – kaip išspręsta, sat – kada, sw – kas įrašė sprendimą}. */
+  let zur=[];
+  let zState='';        /* '' – dar negauta | 'load' – kraunama | 'ok' – gauta */
+  let zErr='';
+  let formKeep=true;    /* perpiešiant registrą išlaikyti, kas jau įvesta formoje */
   let sec='search';     /* search | list | reg | sol | desc */
   let back='search';    /* iš kur atidarytas aprašymas */
   let cur=null;         /* atidaryto aprašymo kodo raktas */
@@ -2414,6 +2431,37 @@ const GEDIMAI_EN = {
   const cls = g => g.t==='PE' ? 'pe' : g.t==='PM' ? 'pm' : 'sy';
   const lab = g => g.t==='PE' ? 'Aliarmas' : g.t==='PM' ? 'Pranešimas' : 'Simptomas';
   const entsOf = k => zur.filter(e => e.g===k).sort(newest);
+  /* Senesni įrašai neturi sw/sat — tada sprendimą įrašė tas pats žmogus tuo pačiu metu. */
+  const solWho = e => e.sw || e.who || '';
+  const solAt  = e => e.sat || e.at;
+  const me = () => auth ? auth.vardas : '';
+  /* Ištrinti gali įrašo autorius arba administratorius (tą patį tikrina ir skriptas). */
+  const canDel = e => !!auth && (String(e.who||'').toLowerCase()===String(auth.vardas||'').toLowerCase() || auth.role==='admin');
+
+  async function zCall(veiksmas, payload){
+    try{
+      const d=await gate(veiksmas, payload);
+      if(Array.isArray(d.gedimai)){ zur=d.gedimai.filter(e => e && e.id); zState='ok'; }
+      zErr='';
+      return d;
+    }catch(err){
+      zErr=err.message || 'Nepavyko';
+      if(err.neprisijungta) gateShow('Prisijungimas baigėsi — prisijunk iš naujo.');
+      throw err;
+    }
+  }
+  async function sync(){
+    if(zState==='load') return;
+    const first = zState!=='ok';
+    if(first){ zState='load'; render(); }
+    try{ await zCall('gedimai'); }catch(e){ if(zState==='load') zState=''; }
+    render();
+  }
+  function zBanner(){
+    if(zErr) return `<div class="alert">Registro nepavyko pasiekti: ${esc(zErr)}</div>`;
+    if(zState==='load') return '<p class="emptyhint">Kraunamas registras…</p>';
+    return '';
+  }
 
   const NAV=[['search','Paieška'],['list','Sąrašas'],['reg','Registras'],['sol','Sprendimai']];
   navEl.innerHTML = NAV.map(([v,l]) => `<button type="button" data-s="${v}">${l}</button>`).join('');
@@ -2433,16 +2481,24 @@ const GEDIMAI_EN = {
   function ent(e, withCode){
     return `<div class="fent" data-id="${esc(e.id)}">
       <div class="fent-top">${withCode ? `<button type="button" class="fkodl" data-open="${esc(e.g)}">${esc(e.k)}</button>` : `<b>${esc(e.k)}</b>`}
-        <span>${when(e.at)}${e.who ? ' · '+esc(e.who) : ''}</span>
-        <button type="button" class="fdel" aria-label="Ištrinti įrašą">&times;</button></div>
+        <span>${when(e.at)}</span>
+        ${canDel(e) ? '<button type="button" class="fdel" aria-label="Ištrinti įrašą">&times;</button>' : ''}</div>
+      <div class="fwho">Užregistravo: <b>${esc(e.who || 'nežinomas')}</b></div>
       ${e.p ? `<div class="fent-p"><span class="fmini">Kas atsitiko</span>${esc(e.p)}</div>` : ''}
-      ${e.s ? `<div class="fent-p fent-s"><span class="fmini">Kaip išspręsta</span>${esc(e.s)}</div>` : ''}
+      ${e.s ? `<div class="fent-p fent-s"><span class="fmini">Kaip išspręsta</span>${esc(e.s)}
+                 <div class="fwho">Sprendimą įrašė: <b>${esc(solWho(e) || 'nežinomas')}</b> · ${when(solAt(e))}</div></div>`
+            : `<button type="button" class="faddsol">+ Įrašyti sprendimą</button>
+               <form class="fform fsolform" hidden>
+                 <label>Kaip išspręsta</label>
+                 <textarea name="s" maxlength="1000"></textarea>
+                 <div class="fform-row"><button type="submit" class="fsave">Išsaugoti sprendimą</button><button type="button" class="fcancel">Atšaukti</button></div>
+               </form>`}
     </div>`;
   }
 
   /* ---------- aprašymas: vieno kodo puslapis ---------- */
   function desc(g, withBack){
-    const ents=entsOf(g.k), sols=ents.filter(e => e.s);
+    const ents=entsOf(g.k), sols=ents.filter(e => e.s).sort((a,b) => solAt(b).localeCompare(solAt(a)));
     return `${withBack ? '<button type="button" class="fback">&larr; Atgal</button>' : ''}
     <div class="fcard ${cls(g)}">
       <div class="fhead"><b class="fkod">${esc(g.k)}</b><span class="ftip">${lab(g)}</span></div>
@@ -2455,7 +2511,7 @@ const GEDIMAI_EN = {
       ${g.d ? `<div class="frow${g.x ? ' fx' : ''}"><span class="flab">Pagal instrukciją <i>${g.n ? 'ne iš instrukcijos' : 'instrukcija'}</i></span>${esc(g.d)}</div>`
             : '<div class="frow fmuted">Instrukcijoje veiksmų nenurodyta — tai tik informacinis pranešimas.</div>'}
       <div class="frow"><span class="flab">Mūsų sprendimai <i>registras</i></span>
-        ${sols.length ? sols.map(e => `<div class="fsol">${esc(e.s)}<span>${when(e.at)}${e.who ? ' · '+esc(e.who) : ''}</span></div>`).join('')
+        ${sols.length ? sols.map(e => `<div class="fsol">${esc(e.s)}<span>${esc(solWho(e) || 'nežinomas')} · ${when(solAt(e))}</span></div>`).join('')
                       : '<span class="fmuted">Dar nėra. Atsiras, kai registre įrašysi „Kaip išspręsta“.</span>'}
       </div>
       <h3 class="fsec">Registras <span class="fcnt2">${ents.length}</span></h3>
@@ -2483,13 +2539,14 @@ const GEDIMAI_EN = {
 
   /* ---------- sprendimai: kodai, kuriems turime savo sprendimų ---------- */
   function solView(){
-    const keys=[...new Set(zur.filter(e => e.s).sort(newest).map(e => e.g))];
+    const bySol = (a,b) => solAt(b).localeCompare(solAt(a));
+    const keys=[...new Set(zur.filter(e => e.s).sort(bySol).map(e => e.g))];
     if(!keys.length) return '<p class="emptyhint">Dar nėra užrašytų sprendimų. Registre prie gedimo įrašyk „Kaip išspręsta“ — sprendimas atsiras čia ir kodo aprašyme.</p>';
     return keys.map(k => {
-      const g=byKey(k), sols=zur.filter(e => e.g===k && e.s).sort(newest);
+      const g=byKey(k), sols=zur.filter(e => e.g===k && e.s).sort(bySol);
       return `<div class="pcard fsolcard">
         ${g ? row(g) : `<div class="fline"><b class="fkod">${esc(k)}</b><span class="fr">Kodo sąraše nėra</span></div>`}
-        ${sols.map(e => `<div class="fsol">${esc(e.s)}<span>${esc(e.k)} · ${when(e.at)}${e.who ? ' · '+esc(e.who) : ''}</span></div>`).join('')}
+        ${sols.map(e => `<div class="fsol">${esc(e.s)}<span>${esc(e.k)} · ${esc(solWho(e) || 'nežinomas')} · ${when(solAt(e))}</span></div>`).join('')}
       </div>`;
     }).join('');
   }
@@ -2504,7 +2561,7 @@ const GEDIMAI_EN = {
     if(sec==='desc'){
       const g=byKey(cur);
       hint.textContent='';
-      out.innerHTML = g ? desc(g, true) : '';
+      out.innerHTML = g ? zBanner() + desc(g, true) : '';
       return;
     }
     if(sec==='list'){
@@ -2514,13 +2571,17 @@ const GEDIMAI_EN = {
       return;
     }
     if(sec==='reg'){
-      hint.textContent='Registras kol kas saugomas tik šiame įrenginyje (naršyklėje). Bendras visiems — kitame etape.';
-      out.innerHTML = regView();
+      hint.textContent='Registras bendras visiems — įrašai saugomi lentelės lape „Gedimai“. Vardas ir laikas įrašomi automatiškai.';
+      const old=document.getElementById('fltForm');
+      const keep = (formKeep && old) ? {k:old.k.value, p:old.p.value, s:old.s.value} : null;
+      out.innerHTML = zBanner() + regView();
+      const f=document.getElementById('fltForm');
+      if(keep && f){ f.k.value=keep.k; f.p.value=keep.p; f.s.value=keep.s; }
       return;
     }
     if(sec==='sol'){
       hint.textContent='Kaip mes išsprendėme — iš registro įrašų „Kaip išspręsta“. Naujausi viršuje.';
-      out.innerHTML = solView();
+      out.innerHTML = zBanner() + solView();
       return;
     }
     /* paieška */
@@ -2536,7 +2597,7 @@ const GEDIMAI_EN = {
       out.innerHTML=`<button type="button" class="freg" data-reg="">+ Užregistruoti „${esc(q)}“</button>`;
       return;
     }
-    if(list.length===1){ hint.textContent=''; out.innerHTML=desc(list[0], false); return; }
+    if(list.length===1){ hint.textContent=''; out.innerHTML=zBanner()+desc(list[0], false); return; }
     hint.textContent=`Rasta: ${list.length}. Paspausk kodą — atsidarys aprašymas.`;
     out.innerHTML=list.map(row).join('');
   }
@@ -2567,28 +2628,50 @@ const GEDIMAI_EN = {
       const f=document.getElementById('fltForm'); if(f) f.p.focus();
       return;
     }
+    const add=e.target.closest('.faddsol');
+    if(add){ const f=add.nextElementSibling; add.hidden=true; f.hidden=false; f.s.focus(); return; }
+    const cc=e.target.closest('.fsolform .fcancel');
+    if(cc){ const f=cc.closest('.fsolform'); f.hidden=true; f.previousElementSibling.hidden=false; return; }
     const del=e.target.closest('.fdel');
     if(del){
       const id=del.closest('.fent').dataset.id;
-      if(confirm('Ištrinti šį registro įrašą?')){ zur=zur.filter(x => x.id!==id); save(K_ZUR, zur); render(); }
+      if(confirm('Ištrinti šį registro įrašą?')){
+        del.disabled=true;
+        zCall('gedimoTrynimas', {id:id}).then(render, err => { alert('Nepavyko ištrinti: '+err.message); render(); });
+      }
     }
   });
 
   out.addEventListener('submit', e => {
     e.preventDefault();
-    const f=e.target, k=f.k.value.trim(), p=f.p.value.trim(), s=f.s.value.trim();
+    const f=e.target;
+    const btn=f.querySelector('.fsave');
+    const busy = t => { btn.disabled=true; btn.dataset.t=btn.textContent; btn.textContent=t; };
+    const free = () => { btn.disabled=false; btn.textContent=btn.dataset.t || btn.textContent; };
+    if(f.classList.contains('fsolform')){
+      const s=f.s.value.trim(); if(!s){ f.s.focus(); return; }
+      const id=f.closest('.fent').dataset.id;
+      busy('Saugoma…');
+      zCall('gedimoSprendimas', {id:id, sprendimas:s})
+        .then(render, err => { free(); alert('Nepavyko išsaugoti: '+err.message); });
+      return;
+    }
+    const k=f.k.value.trim(), p=f.p.value.trim(), s=f.s.value.trim();
     if(!k){ f.k.focus(); return; }
     if(!p && !s){ f.p.focus(); return; }
     const key=cardKeyFor(k);
-    zur.push({id:'z'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
-              g:key, k:k, p:p, s:s, at:new Date().toISOString(), who: auth ? auth.vardas : ''});
-    save(K_ZUR, zur);
-    regCode='';
-    if(byKey(key)){ back='reg'; sec='desc'; cur=key; render(); window.scrollTo(0,0); }
-    else render();
+    busy('Siunčiama…');
+    zCall('gedimas', {kodas:k, kortele:key, kas:p, sprendimas:s}).then(() => {
+      regCode='';
+      formKeep=false;
+      if(byKey(key)){ back='reg'; sec='desc'; cur=key; render(); window.scrollTo(0,0); }
+      else render();
+      formKeep=true;
+    }, err => { free(); alert('Nepavyko įrašyti: '+err.message); });
   });
 
-  function show(){ render(); }
+  /* Kaskart atidarius skiltį registras atnaujinamas iš lentelės. */
+  function show(){ render(); sync(); }
   window.CncGedimai = {show: show};
 })();
 
