@@ -484,6 +484,81 @@ body.scrolled #calcView .calcbar .chk{padding:6px 6px;font-size:14px}
 .podnote{font-size:13px;color:var(--ink-soft);margin-top:7px;line-height:1.4}
 .podok{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;cursor:pointer}
 .podok input{width:20px;height:20px;accent-color:var(--ink)}
+
+/* --- gedimai --- */
+#fltView .supq{width:100%;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--r);
+  padding:13px 14px;font:600 17px 'Archivo',sans-serif;color:var(--ink);background:#fff}
+#fltView .supq:focus{outline:3px solid var(--slot);outline-offset:1px}
+.fcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ink-soft);
+  border-radius:var(--r);padding:12px 14px 14px;margin-bottom:12px}
+.fcard.pe{border-left-color:var(--alert)}
+.fcard.pm{border-left-color:#1F6FB5}
+.fhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fkod{font:700 17px 'IBM Plex Mono',monospace}
+.fcard.pe .fkod{color:var(--alert)}
+.fcard.pm .fkod{color:#1F6FB5}
+.ftip{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.frez{font-weight:700;font-size:17px;margin:4px 0 2px;line-height:1.35}
+.frow{margin-top:9px;font-size:15.5px;line-height:1.42}
+.frow.fx{background:var(--alert-bg);border-radius:8px;padding:8px 10px;color:#8A1E12;font-weight:600}
+.flab{display:block;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:2px}
+.flab i{font-style:normal;font-weight:500;text-transform:none;letter-spacing:0;color:#8FA3B5}
+.fpat{margin-top:11px}
+.fscr{font:600 13.5px 'IBM Plex Mono',monospace;color:var(--alert);margin-top:3px}
+.fnone{margin-top:7px;font-size:13.5px;color:#8A5A00;background:#FFF4D6;border-radius:7px;padding:5px 9px}
+.fent{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:6px;background:#FAFBFC}
+.fent-top{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.fent-top b{font-family:'IBM Plex Mono',monospace}
+.fent-top span{color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;font-size:12px}
+.fdel{margin-left:auto;border:0;background:transparent;color:var(--ink-soft);font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+.fent-p{margin-top:4px;font-size:15px;white-space:pre-wrap}
+.fgo{margin-top:6px;border:0;background:transparent;color:#1F6FB5;font:600 13.5px 'Archivo',sans-serif;padding:0;cursor:pointer}
+.freg{margin-top:12px;border:1px dashed var(--line);background:#fff;border-radius:9px;width:100%;
+  padding:10px;font:600 15px 'Archivo',sans-serif;color:var(--ink-soft);cursor:pointer}
+.freg[hidden],.fform[hidden]{display:none}
+.fform{margin-top:12px}
+.fform label{display:block;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-soft);margin:8px 0 4px}
+.fform input,.fform textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+  font:600 16px 'Archivo',sans-serif;color:var(--ink);background:#fff}
+.fform textarea{font-weight:500;min-height:78px;resize:vertical;line-height:1.4}
+.fform input:focus,.fform textarea:focus{outline:3px solid var(--slot);outline-offset:1px}
+.fform-row{display:flex;gap:8px;margin-top:10px}
+.fsave{flex:1;border:0;border-radius:9px;background:var(--slot);color:var(--ink);padding:12px;font:700 16px 'Archivo',sans-serif;cursor:pointer}
+.fcancel{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:12px 16px;font:600 15px 'Archivo',sans-serif;cursor:pointer}
+.fnew .fform{margin-top:0}
+.fnew .fform label:first-child{margin-top:0}
+.fnav button{font-weight:700}
+#fltSearch[hidden],#fltTabs[hidden]{display:none}
+.fline{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-left:5px solid var(--ink-soft);border-radius:9px;padding:10px 12px;
+  margin-bottom:7px;font:500 15.5px 'Archivo',sans-serif;color:var(--ink);cursor:pointer}
+.fline.pe{border-left-color:var(--alert)}
+.fline.pm{border-left-color:#1F6FB5}
+.fline:active{background:#F2F5F7}
+.fline .fkod{flex:0 1 auto;max-width:42%;font-size:14.5px}
+.fline.pe .fkod{color:var(--alert)}
+.fline.pm .fkod{color:#1F6FB5}
+.fline .fr{flex:1 1 0;min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.fcnt{flex:0 0 auto;align-self:center;min-width:24px;text-align:center;border-radius:12px;background:var(--ink-soft);
+  color:#fff;font:700 12.5px 'IBM Plex Mono',monospace;padding:2px 7px}
+.fcnt.ok{background:#2E7D32}
+.fcnt2{font:700 12px 'IBM Plex Mono',monospace;color:var(--ink-soft);margin-left:4px}
+.fsec{font:800 12px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  margin:16px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.fsec-out{border-top:0;padding-top:0;margin:6px 2px 6px}
+.fmuted{color:var(--ink-soft);font-size:14.5px}
+.fsol{border-left:4px solid #2E7D32;background:#EEF7EF;border-radius:0 8px 8px 0;padding:7px 10px;margin-top:6px;
+  font-size:15.5px;white-space:pre-wrap}
+.fsol span{display:block;margin-top:2px;font:500 12px 'IBM Plex Mono',monospace;color:var(--ink-soft);white-space:normal}
+.fmini{display:block;font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.fent-s{margin-top:6px}
+.fkodl{border:0;background:transparent;padding:0;font:700 13.5px 'IBM Plex Mono',monospace;color:#1F6FB5;cursor:pointer;text-decoration:underline}
+.fback{border:0;background:transparent;font:700 15px 'Archivo',sans-serif;color:var(--ink);padding:4px 2px 10px;cursor:pointer}
+.fopt{text-transform:none;letter-spacing:0;font-weight:500}
+.fsolcard .fline{margin-bottom:4px}
+.fsolcard{padding:10px 12px 12px}
 </style>
 </head>
 <body>
@@ -499,6 +574,7 @@ body.scrolled #calcView .calcbar .chk{padding:6px 6px;font-size:14px}
     <button data-view="calc">Stalų skaičiuoklė</button>
     <button data-view="catalog">Stalų katalogas</button>
     <button data-view="supply">Tiekimas</button>
+    <button data-view="faults">Gedimai</button>
     <div class="who" id="who" hidden></div>
     <button id="logout" type="button">Atsijungti</button>
   </div>
@@ -592,6 +668,17 @@ body.scrolled #calcView .calcbar .chk{padding:6px 6px;font-size:14px}
   <p class="cathint">Paspausk kortelę — išsiskleis per visą plotį. Kontūrai ir padukai apskaičiuoti iš EasyWOOD (.ewd) failų arba staklių programų (.pgm).</p>
 </main>
 
+<main id="fltView" hidden>
+  <div class="sfilter fnav" id="fltNav"></div>
+  <div id="fltSearch">
+    <input id="fltQ" class="supq" type="search" placeholder="Kodas (69, PE0069), žodis arba ekrano tekstas…"
+           autocomplete="off" autocorrect="off" spellcheck="false" inputmode="search">
+  </div>
+  <div class="sfilter" id="fltTabs" hidden></div>
+  <p class="emptyhint" id="fltHint"></p>
+  <div id="fltOut"></div>
+</main>
+
 <main id="calcView" hidden>
   <div class="calcbar">
     <div class="sfilter" id="cMode">
@@ -668,16 +755,24 @@ body.scrolled #calcView .calcbar .chk{padding:6px 6px;font-size:14px}
 </main>
 
 <button id="versionBtn" class="version-btn" type="button" aria-haspopup="dialog" aria-controls="versionModal">
-  <b>v1.11.0</b> · 2026-11-18
+  <b>v1.12.0</b> · 2026-12-01
 </button>
 <div id="versionModal" class="version-modal" role="dialog" aria-modal="true" aria-labelledby="versionTitle" hidden>
   <div class="version-panel">
     <div class="version-head">
       <div>
         <h2 id="versionTitle">Pakeitimų istorija</h2>
-        <p id="versionCurrent">v1.11.0 · 2026-11-18 21:45</p>
+        <p id="versionCurrent">v1.12.0 · 2026-12-01 22:00</p>
       </div>
       <button id="versionClose" class="version-close" type="button" aria-label="Uždaryti pakeitimų istoriją">&times;</button>
+    </div>
+    <div class="release">
+      <div class="release-top"><b>v1.12.0</b><time datetime="2026-12-01T22:00">2026-12-01 22:00</time></div>
+      <ul>
+        <li><b>Nauja skiltis „Gedimai“</b> (Greda DIVA 1368). Įvesk staklių ekrano kodą — pvz. <b>69</b> arba <b>PE0069</b> — arba žodį (vakuumas, oras, durys) ir matysi, ką kodas reiškia, ką daryti pagal instrukciją ir kur žiūrėti pagal elektros bei pneumatikos schemas. Raudoni kodai (PE) — aliarmai, mėlyni (PM) — pranešimai; atskirai — simptomai be kodo (pvz. „Neprisisiurbia ruošinys“).</li>
+        <li><b>Paieška ir angliškai.</b> Galima įvesti visą ekrano eilutę, pvz. <b>„PE0131 Tool not clamped properly“</b>, arba angliškus žodžius (vacuum, overcurrent, axis feedback). Pridėti kodai, kurių lietuviškoje instrukcijoje nėra, bet jie pasirodė ekrane: <b>PE0131</b>, <b>PE0229</b> (CAN ryšio klaida) ir <b>AX1006</b> (ašies enkoderio klaida) — pažymėti „instrukcijoje nėra“.</li>
+        <li><b>Skilties dalys:</b> <b>Paieška</b> (kodas, žodis arba visa ekrano eilutė), <b>Sąrašas</b> (visi kodai, filtras PE / PM / simptomai), <b>Registras</b> (užregistruoti gedimą: kodas, kas atsitiko, kaip išspręsta; data ir vardas įrašomi patys) ir <b>Sprendimai</b> (kaip mes išsprendėme). Paspaudus kodą atsidaro jo <b>aprašymas</b>: ką reiškia, kur žiūrėti, sprendimas pagal instrukciją ir mūsų sprendimai, visi registro įrašai. Registras kol kas saugomas tik tame įrenginyje.</li>
+      </ul>
     </div>
     <div class="release">
       <div class="release-top"><b>v1.11.0</b><time datetime="2026-11-18T21:45">2026-11-18 21:45</time></div>
@@ -1417,7 +1512,8 @@ const setupbar=document.getElementById('setupbar'), titleEl=document.getElementB
 const calcView=document.getElementById('calcView');
 const catView=document.getElementById('catView');
 const supView=document.getElementById('supView');
-let view='setup';          /* setup | prod | calc | catalog | supply */
+const fltView=document.getElementById('fltView');
+let view='setup';          /* setup | prod | calc | catalog | supply | faults */
 let pview='orders';        /* orders | order | new */
 let curId=null;
 let ofilter='all';          /* new | active | urgent | done | all */
@@ -1449,17 +1545,19 @@ function bar(o){
 function setView(v){
   view=v; menu.hidden=true; menuBtn.setAttribute('aria-expanded','false');
   setupbar.hidden = (v!=='setup');
-  app.hidden = (v==='calc' || v==='catalog' || v==='supply');
+  app.hidden = (v==='calc' || v==='catalog' || v==='supply' || v==='faults');
   catView.hidden = (v!=='catalog');
   calcView.hidden = (v!=='calc');
   supView.hidden = (v!=='supply');
-  titleEl.textContent = v==='prod' ? 'Gamyba' : v==='calc' ? 'Stalų skaičiuoklė' : v==='catalog' ? 'Stalų katalogas' : v==='supply' ? 'Tiekimas' : 'CNC nustatymai';
+  fltView.hidden = (v!=='faults');
+  titleEl.textContent = v==='prod' ? 'Gamyba' : v==='calc' ? 'Stalų skaičiuoklė' : v==='catalog' ? 'Stalų katalogas' : v==='supply' ? 'Tiekimas' : v==='faults' ? 'Gedimai' : 'CNC nustatymai';
   backBtn.hidden = true;
   menu.querySelectorAll('button[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view===v));
   if(v==='prod'){ pview='orders'; renderProd(); }
   else if(v==='calc'){ countEl.textContent=''; }
   else if(v==='catalog'){ countEl.textContent=''; if(window.CncCatalog) window.CncCatalog.show(); }
   else if(v==='supply'){ countEl.textContent=''; if(window.CncTiekimas) window.CncTiekimas.show(); }
+  else if(v==='faults'){ countEl.textContent=''; if(window.CncGedimai) window.CncGedimai.show(); }
   else list();
   window.scrollTo(0,0);
 }
@@ -2033,6 +2131,465 @@ setView('setup');
   }
 
   window.CncTiekimas = {show: show};
+})();
+
+/* ===================== GEDIMAI — Greda DIVA 1368 klaidų kodai =====================
+   Šaltinis: Google Drive Baldai/greda-diva-1368-santrauka.md (2026-12-01 vakaro versija),
+   11 sk. „Klaidų pranešimai“ ir 7 sk. „Greitas gedimų ieškojimas“. Santrauka sutikrinta su
+   visais 4 PDF (TP instrukcija, elektros ir pneumatikos schemos, HITECO/RTA dokumentai).
+   t: PE = raudonas aliarmas, PM = mėlynas pranešimas, S = simptomas (kodo nėra).
+   r – reikšmė; d – ką daryti (iš TP instrukcijos); z – kur žiūrėti (iš schemų);
+   x – instrukcija liepia stabdyti ir kviesti servisą (rodoma raudonai).
+   Vėliau šį sąrašą galima perkelti į lentelės lapą „Gedimai“ (reikės Kodas.gs pakeitimo). */
+const GEDIMAI = [
+  {t:'PE', k:'PE0005', r:'Per didelis atstumas tarp griovelių (portalo variklių fazių neatitikimas)', d:'Kreiptis į servisą', x:1},
+  {t:'PE', k:'PE0011', r:'Blokuojamas CN 0 kanalas', d:'Reset. Nepadeda — išjungti ir vėl įjungti stakles'},
+  {t:'PE', k:'PE0012', r:'Įrankio matuoklis už ribų (galva už saugių ribų)', d:'Patikrinti įrankio matuoklio nustatymą; kreiptis į servisą'},
+  {t:'PE', k:'PE0032', r:'Pagalbinės grandinės išjungtos (nėra maitinimo)', d:'Atblokuoti visus avarinius mygtukus (pasukti). Jei lemputė neužsidega — patikrinti, ar ašys neužvažiavo ant galinių jungiklių: laikyti lemputę nuspaustą ir pasukti raktą, rankiniu (JOG) režimu nuvažiuoti ašimi nuo jutiklio, atleisti. Vis tiek neužsidega — servisas', z:'Avarinė grandinė: saugiklis 1FU6, saugos modulis 5ST1, avariniai mygtukai 55B1–55B4, saugos durys 55S1–55S3'},
+  {t:'PE', k:'PE0033', r:'Nėra oro', d:'Patikrinti oro slėgį (6 bar) ir kompresorių', z:'Bendro oro vožtuvas: pneumatikoje 1YV1 = elektroje 5YV1 (lapas 5). Nepainioti su pneumatikos 5YV1 — tai įrankio atfiksavimas, elektroje 31YV5. Slėgio relė 1S2, oro slėgio jutiklis 28S3'},
+  {t:'PE', k:'PE0039', r:'Vakuumo siurblio 1 terminė apsauga', d:'Reset; elektros spintoje tikrinti 40F1', z:'40F1 (4–6,3 A), kontaktorius 25KM3, siurblys 4M1'},
+  {t:'PE', k:'PE0040', r:'Vakuumo siurblio 2 terminė apsauga', d:'Elektros spintoje tikrinti 40F2', z:'40F2 (4–6,3 A), kontaktorius 25KM4, siurblys 4M2'},
+  {t:'PE', k:'PE0041', r:'Špindelio aušintuvo terminė apsauga', d:'Tikrinti terminę apsaugą elektros spintoje'},
+  {t:'PE', k:'PE0042', r:'Gręžimo agregato terminė apsauga', d:'Tikrinti terminę apsaugą elektros spintoje'},
+  {t:'PE', k:'PE0044 / PE0045', r:'Špindelio 1 / 2 perkaitimas (termozondas)', d:'Tikrinti ventiliatorių (drožlės!) ir aušinimo grandinę; gali būti sukietėję guoliai — servisas', z:'HITECO termozondas → įėjimas 2806 (lapas 57). Kontaktas atsidaro įkaitus, todėl tas pats aliarmas būna ir nutrūkus laidui'},
+  {t:'PE', k:'PE0052 / PE0053', r:'Durys arba kilimėlis dešinėje / kairėje neuždaro grandinės', d:'Ieškoti kliūčių. Durys uždarytos ir kilimėlis laisvas, o aliarmas lieka — servisas', z:'Durų / kilimėlio jungikliai: 24S2 dešinė, 24S3 kairė'},
+  {t:'PE', k:'PE0060', e:'Axes alarm', r:'Ašių aliarmas (po PE0032 arba kartu su AX… ašies klaida)', d:'Reset, pasukti raktą, įjungti maitinimą. Jei viršuje rodoma ir AX… eilutė — žiūrėti jos aprašymą', z:'Ašių galios kontaktorius 25KM1, ašių linijos saugiklis 3FU1'},
+  {t:'PE', k:'PE0062 / PE0063', r:'Jautri durų juosta dešinėje / kairėje', d:'Patikrinti, ar niekas netrukdo durims, ar jutiklis sveikas ir savo vietoje'},
+  {t:'PE', k:'PE0065', r:'Programa skirta vienam stalui (M20 arba M21), bet įjungta jungtinė zona M25', d:'Ekrane (Automatic Data) paspausti M25, kad jo indikatorius užgestų — rožinė juosta prie „M25 ACTIVE“ turi tapti pilka'},
+  {t:'PE', k:'PE0066', r:'Ašys blogai sulygiuotos M25 režimui — dirbant per abu stalus, kairiojo (Y) ir dešiniojo (V) stalų padėtys nesutampa', d:'Ekrane paspausti M25, kad jo indikatorius užgestų (rožinė juosta „M25 ACTIVE“ pilka), tada „nustatyti reikiamą tašką“. Kas tas taškas, instrukcija nepaaiškina — tikėtina, kad abu stalai turi būti toje pačioje padėtyje (pvz. po nulinimo), ir tik tada vėl įjungti M25. Kas padėjo — įrašyti į žurnalą'},
+  {t:'PE', k:'PE0069 / PE0070', r:'Dingo vakuumas: PE0069 kairėje (stalas M20), PE0070 dešinėje (stalas M21)', d:'Tikrinti stalo angų sandarumą ir vakuumetro kalibravimą', z:'Vakuostatai 28S2 kairė, 28S1 dešinė; vožtuvai 29YV2 kairė, 29YV1 dešinė. ⚠ Greda schemos dėl 29YV1 pusės nesutaria — tikrinti pagal laidų žymes'},
+  {t:'PE', k:'PE0074', r:'Įrankių keitiklis (CU) negrįžta atgal', d:'Patikrinti, ar įrankis užfiksuotas špindelyje; diagnostikoje grąžinti vežimėlį atgal mygtuku. Neužfiksuotas — pakelti galvą Z ir kartoti', z:'Rogutės jutikliai 30S01 / 30S02, vožtuvai 31YV1 / 31YV2'},
+  {t:'PE', k:'PE0079 / PE0080', r:'A / C ašis ne pradinėje padėtyje', d:'Ieškoti mechaninių kliūčių; servisas'},
+  {t:'PE', k:'PE0084 / PE0085', r:'Viršyta špindelio 1 / 2 srovė', d:'Diagnostics 1 → „Inverter Current“; mažinti pastūmą, tikrinti, ar įrankis aštrus'},
+  {t:'PE', k:'PE0088 / PE0089', r:'Špindelis 1 / 2 sustoja (pakito apsukos)', d:'Tikrinti programą ir inverterį'},
+  {t:'PE', k:'PE0096–PE0103', r:'Laiko limitas — nėra špindelio variklio M1…M4 kontaktoriaus', d:'Servisas', z:'ELTE (rankinių) variklių perjungimo kontaktoriai: elektra lapas 27 „Contactor motor“, lapas 26 „Active motor“, lapas 58'},
+  {t:'PE', k:'PE0106 / PE0107', r:'Durų dešinėje / kairėje atidarymo laiko limitas', d:'Ieškoti kliūčių'},
+  {t:'PE', k:'PE0111 / PE0112', r:'Vakuumo dešinėje / kairėje laiko limitas (vožtuvas neduoda patvirtinimo)', d:'Tikrinti sandarumą, vakuumetro kalibravimą; Reset', z:'Dešinė: 29YV1, 28S1; kairė: 29YV2, 28S2'},
+  {t:'PE', k:'PE0113–PE0115', r:'Revolverio (dalijimo įtaiso) žingsnio / nulio klaidos', d:'Diagnostics 1 → žingsnių skaičius; tikrinti jutiklio padėtį, kliūtis, vožtuvą. Žr. RTA nulio nustatymą', z:'Revolverio jutikliai 44S04 (skaičiavimo), 44S05 (nulio), 44S06 (padėties)'},
+  {t:'PE', k:'PE0116 / PE0117', r:'Gaubto pakėlimo / nuleidimo laiko limitas', d:'Tikrinti jutiklį, vožtuvą, cilindrą; Reset'},
+  {t:'PE', k:'PE0118 / PE0119', r:'Revolverio 0° / 90° laiko limitas', d:'Išvalyti drožles; tikrinti jutiklį, vožtuvą, cilindrą; Reset'},
+  {t:'PE', k:'PE0121 / PE0122', r:'Įrankių keitiklio rogutės eigos į priekį / atgal laiko limitas', d:'Reset', z:'Jutikliai 30S01 / 30S02, vožtuvai 31YV1 / 31YV2'},
+  {t:'PE', k:'PE0124 / PE0125', r:'Įrankių keitiklio stūmoklio eigos laiko limitas (vertime abu „į priekį“, tikėtina pirmyn / atgal)', d:'Reset', z:'Vožtuvai 31YV3 / 31YV4'},
+  {t:'PE', k:'PE0126 / PE0127', r:'Pagalbinio gaubto pakėlimo / nuleidimo laiko limitas', d:'Tikrinti jutiklį, vožtuvą, cilindrą; Reset'},
+  {t:'PE', k:'PE0128', r:'Įrankis M1 neatsifiksavo', d:'Tikrinti nustatytą greitį; Reset', z:'HITECO jutikliai S2 (žnyplės atviros → įėjimas 3006) ir S4 (įrankis užfiksuotas → 3007) — diagnostikoje matosi LED. Vožtuvas 31YV5, stūmoklis 5A1, multiplikatoriaus manometras 5Z3'},
+  {t:'PE', k:'PE0129 / PE0133 / PE0134 / PE0135', r:'Įrankio M1 fiksavimo / atfiksavimo laiko limitas', d:'Išvalyti HSK kūgį; patikrinti orą; Reset', z:'HITECO jutikliai S2 (→ 3006) ir S4 (→ 3007), vožtuvas 31YV5, stūmoklis 5A1, multiplikatoriaus manometras 5Z3'},
+  {t:'PE', k:'PE0131', e:'Tool not clamped properly', n:1, r:'Įrankis netinkamai užfiksuotas (M1)', d:'Išvalyti HSK kūgį ir špindelio kūgį, patikrinti oro slėgį; Reset. Kartojasi — servisas', z:'HITECO jutiklis S4 „įrankis užfiksuotas“ → įėjimas 3007 (diagnostikoje LED), S2 → 3006. Vožtuvas 31YV5, stūmoklis 5A1, multiplikatoriaus manometras 5Z3'},
+  {t:'PE', k:'PE0130 / PE0138', r:'Žnyplės užsidarė be įrankio M1', d:'Tikrinti jutiklius; Reset', z:'HITECO jutikliai S2 (→ 3006) ir S4 (→ 3007)'},
+  {t:'PE', k:'PE0139–PE0142', r:'Fiksuoto įrankių keitiklio 1 / 2 eigos pirmyn / atgal laiko limitas', d:'Tikrinti jutiklį, vožtuvą, cilindrą; Reset'},
+  {t:'PE', k:'PE0144 / PE0145', r:'Kopijavimo agregato eigos pirmyn / atgal laiko limitas', d:'Tikrinti jutiklį, vožtuvą, cilindrą; Reset'},
+  {t:'PE', k:'PE0148 / PE0149', r:'Gręžimo (pramušimo) agregato pakėlimo / nuleidimo laiko limitas', d:'Tikrinti jutiklį, vožtuvą, cilindrą; Reset'},
+  {t:'PE', k:'PE0152', r:'RAPID revolverio nulinimo laiko limitas', d:'Atlikti revolverio fazės (nulio) nustatymą', z:'Nulio jutiklis 44S05 (Ls origin)'},
+  {t:'PE', k:'PE0153 / PE0154', r:'RAPID saugykla ne savo vietoje / nepasiekė padėties', d:'Reset', z:'Jutikliai 44S04 (skaičiavimo), 44S05 (nulio), 44S06 (padėties)'},
+  {t:'PE', k:'PE0155', r:'RAPID saugykla nekalibruota, bandyta judinti', d:'Atlikti nulinimą'},
+  {t:'PE', k:'PE0157', r:'Programos užpildymo laiko limitas', d:'Kartoti / tikrinti programą'},
+  {t:'PE', k:'PE0229', e:'SlaCAN A Node 5: Err=0002h (1h=SDO 2h=EMCY)', n:1, r:'CAN ryšio klaida: 5-as mazgas (Node 5) CAN A linijoje atsiuntė avarinį pranešimą (Err 2h = EMCY). Ašių pavaros (ESA EBS) su CNC kalba per CAN — tai pavaros pranešimas apie savo gedimą', d:'Užsirašyti visą eilutę ir kitus kartu rodomus kodus (pvz. AX1006). Reset, išjungti ir vėl įjungti stakles. Kartojasi — Greda servisas. Kuri ašis yra „Node 5“, dokumentuose nenurodyta', z:'Ašių pavaros EBS (lapai 10–15), CAN kabeliai tarp pavarų, enkoderių kabeliai 10ENC1–15ENC1'},
+  {t:'PE', k:'AX1006', e:'AXIS 3 Feedback', n:1, r:'3-osios ašies grįžtamojo ryšio (enkoderio) klaida — pavara negauna arba gauna blogą padėties signalą iš variklio enkoderio', d:'Užsirašyti. Reset, išjungti ir vėl įjungti stakles. Kartojasi — Greda servisas. Kuri ašis yra „AXIS 3“, dokumentuose nenurodyta. Dažnai rodoma kartu su PE0060 (ašių aliarmas) ir PE0229', z:'Tos ašies enkoderio kabelis ir jungtis (10ENC1–15ENC1, ESA CMT 022), pavara EBS (lapai 10–15)'},
+  {t:'PE', k:'PE0160–PE0190', r:'Inverterio (Yaskawa V1000) klaidos: viršsrovis, nuotėkis į žemę, trumpasis, fazė, per aukšta / žema DC įtampa, perkaitimas, saugikliai, EEPROM, greitis, enkoderis, sukimo momentas, variklio perkaitimas, ryšys', d:'Kreiptis į Greda servisą. Užsirašyti tikslų kodą ir ką rodo inverterio ekranas', x:1, z:'Inverteris 1 (7INV1, saugiklis 70F1) = ELTE rankiniai varikliai; inverteris 2 (8INV1, 80F1) = HITECO'},
+
+  {t:'PM', k:'PM0000', r:'Vykdomas Reset'},
+  {t:'PM', k:'PM0001', r:'Susidūrimas! Per didelis įrankis', d:'Įrankį išimti ranka, Reset'},
+  {t:'PM', k:'PM0002', r:'Reikia CN atstatymo', d:'Įjungus ašis — paleisti patikrą'},
+  {t:'PM', k:'PM0003', r:'Baigiasi tepalas automatinio tepimo rezervuare', d:'Papildyti', z:'Riebalų siurblio lygio jutiklis 28SL1 (tikėtina)'},
+  {t:'PM', k:'PM0004 / PM0005', r:'Aktyvus smagratis / HHU (rankinis pultas)'},
+  {t:'PM', k:'PM0006 / PM0007', r:'Apsukos / pastūma = 0', d:'Potenciometras pulte ties 0 — atsukti'},
+  {t:'PM', k:'PM0008', r:'Pagalbinis gaubtas aptiko kliūtį', d:'Pašalinti kliūtį, Start'},
+  {t:'PM', k:'PM0009', r:'Lėta eiga (rankinis režimas)'},
+  {t:'PM', k:'PM0010', r:'Vyksta nulinimas'},
+  {t:'PM', k:'PM0011', r:'Laipsniškas pozicionavimas', d:'Staklės palaipsniui juda link reikšmės'},
+  {t:'PM', k:'PM0012', r:'Išsaugomi PLC nustatymai'},
+  {t:'PM', k:'PM0013', r:'Sustabdytas pjūvis, Y = 0', d:'Įrankių keitiklio agregatui patraukti reikia Y ašies atstatymo'},
+  {t:'PM', k:'PM0014', r:'Nežinomas kūgis', d:'Jei įrankis įdėtas ranka — Diagnostics 1, įvesti kūgio ID'},
+  {t:'PM', k:'PM0016 / PM0042', r:'Įrankių saugykla negrįžta atgal', d:'Tikrinti jutiklį, galinį jungiklį, cilindrą'},
+  {t:'PM', k:'PM0017', r:'Vyksta RAPID nulinimas'},
+  {t:'PM', k:'PM0020', r:'Ašys neatstatytos (po įjungimo)', d:'Atlikti nulinimą'},
+  {t:'PM', k:'PM0021', r:'Špindelyje nėra kūgio', d:'Galima dėti įrankį'},
+  {t:'PM', k:'PM0023', r:'Laukiama, kol špindelis įsisuks'},
+  {t:'PM', k:'PM0025', r:'Blokuojamas padavimas (špindelis)', d:'Laukiama nustatytų apsukų prieš apdirbimą'},
+  {t:'PM', k:'PM0026', r:'Varikliai išjungti (Motor OFF)', d:'Prieš darbą išjungti Motor OFF'},
+  {t:'PM', k:'PM0027, PM0029–PM0031', r:'Portalo lygiavimas / nustatymo režimas', d:'Sustabdyti stakles ir kreiptis į servisą', x:1},
+  {t:'PM', k:'PM0028', r:'Vyksta tepimas'},
+  {t:'PM', k:'PM0032', r:'Automatinis ciklas sustabdytas', d:'Sustabdyti stakles ir kreiptis į servisą (taip parašyta instrukcijoje)', x:1},
+  {t:'PM', k:'PM0033', r:'Kliūtis buferyje', d:'Apsauginis buferis aptiko kliūtį — pašalinti'},
+  {t:'PM', k:'PM0034 / PM0035', r:'Blokuoja kilimėlis arba neuždarytos durys dešinėje / kairėje', d:'Uždaryti duris, nulipti nuo kilimėlio', z:'Durų / kilimėlio jungikliai: 24S2 dešinė, 24S3 kairė'},
+  {t:'PM', k:'PM0036 / PM0037', r:'Plokštė dešinėje / kairėje neužfiksuota', d:'Įjungti vakuumo siurblį ir paspausti geltoną pedalą', z:'Vakuostatai 28S1 dešinė, 28S2 kairė; pedalai 28SB1 dešinys, 28SB2 kairys'},
+  {t:'PM', k:'PM0038 / PM0039', r:'A / C ašis blokuoja gręžimo agregatą', d:'Reset, rankiniu (JOG) režimu pasukti ašį iš kelio; automatiniame režime — taisyti ISO kodą programoje'},
+  {t:'PM', k:'PM0040', r:'A ašis trukdo gaubtui — galva pasukta taip, kad gaubto negalima nuleisti', d:'Palaukti lygiavimo arba rankiniu (JOG) režimu pasukti A ašį į padėtį, kurioje gaubtas nusileidžia'},
+  {t:'PM', k:'PM0041', r:'A arba C ne savo vietoje (įrankio keitimui ir pan.)', d:'Palaukti, kol pasieks padėtį, arba rankiniu (JOG) režimu pasukti ašį į reikiamą padėtį'},
+  {t:'PM', k:'PM0043 / PM0044', r:'Fiksuotas įrankių keitiklis 2 ne vietoje / negrįžta', d:'Tikrinti jutiklį, galinį jungiklį, cilindrą'},
+  {t:'PM', k:'PM0048', r:'Laukiama signalo (G292)', d:'Spausti Start'},
+  {t:'PM', k:'PM0049', r:'Laukiama zonos rezervacijos', d:'Rezervuoti zoną baltu mygtuku', z:'24SB6 — dešinė, 24SB7 — kairė'},
+  {t:'PM', k:'PM0050', r:'Sąrašo pabaiga'},
+  {t:'PM', k:'PM0051', r:'Kita programa neparuošta'},
+  {t:'PM', k:'PM0053', r:'Vyksta įrankio keitimas'},
+  {t:'PM', k:'PM0057', r:'Laukiama, kol špindelis sustos'},
+
+  {t:'S', k:'Neprisisiurbia ruošinys', r:'Vakuumas neišlaiko ruošinio', z:'40F1 / 40F2 (siurblių terminės apsaugos), 25KM3 / 25KM4, vakuostatai 28S1 / 28S2, vožtuvai 29YV1 / 29YV2. Taip pat padelių vietos ir nuotėkiai'},
+  {t:'S', k:'Neveikia prispaudėjai', r:'Prispaudėjai nekyla / nenusileidžia', z:'Oro slėgis (6 bar), vožtuvai 29YV3–29YV6'},
+  {t:'S', k:'Įrankis neatsifiksuoja', r:'Špindelis nepaleidžia įrankio', z:'Oro slėgis, multiplikatorius (manometras 5Z3), stūmoklis 5A1, vožtuvai 31YV5 / 31YV6, HITECO jutikliai S2 (→ 3006) / S4 (→ 3007)'},
+  {t:'S', k:'Revolveris klysta', r:'Revolveris neteisingai nusinulina, įrankio vieta „nuslydusi“', z:'RTA nulio (fazės) nustatymas; jutikliai 44S04–44S06'},
+  {t:'S', k:'Neina ašys', r:'Ašys nejuda', z:'25KM1, 3FU1, atitinkamas ašies saugiklis 10FU1–15FU1, avarinė grandinė (1FU6, 5ST1)'},
+  {t:'S', k:'Staklės neįsijungia po avarinio', r:'Po avarinio stabdymo neįsijungia', z:'Visi avariniai mygtukai, saugos durys 55S1–55S3, kilimėlis, 25KA1 (PLC OK)'},
+  {t:'S', k:'Neįsisuka HITECO (automatinis)', r:'Automatinis špindelis nesisuka', z:'80F1, 25KM2, inverteris 2 (8INV1) — klaidos kodas Yaskawa V1000 ekrane'},
+  {t:'S', k:'Neįsisuka ELTE (rankinis)', r:'Rankinio įrankio variklis nesisuka', z:'70F1, inverteris 1 (7INV1), variklių perjungimo kontaktoriai (elektra lapai 26–27, 58); kodai PE0096–PE0103'},
+  {t:'S', k:'Šnypščia oras', r:'Girdisi oro šnypštimas', z:'Prie špindelių oras pučia visada — tai normalu (atšaka per 5K1 be vožtuvo). Šnypštimas kitur (jungtys, vožtuvai, cilindrai) — nuotėkis', p:1}
+];
+
+/* Angliški raktažodžiai paieškai (ekrano kalba). Tai vertimas, ne tikslūs ekrano tekstai —
+   tikslūs, kur žinomi, įrašyti įrašo lauke e. */
+const GEDIMAI_EN = {
+  "PE0005": "distance between notches too large gantry motors phase mismatch",
+  "PE0011": "CN channel 0 blocked",
+  "PE0012": "tool gauge out of limits head out of safe limits tool measuring",
+  "PE0032": "auxiliary circuits off no power auxiliaries emergency",
+  "PE0033": "no air pressure low air",
+  "PE0039": "vacuum pump 1 thermal protection overload",
+  "PE0040": "vacuum pump 2 thermal protection overload",
+  "PE0041": "spindle cooler thermal protection",
+  "PE0042": "drilling unit thermal protection",
+  "PE0044 / PE0045": "spindle 1 2 overheating over temperature thermal probe",
+  "PE0052 / PE0053": "door or mat right left safety circuit open",
+  "PE0060": "axes alarm axis",
+  "PE0062 / PE0063": "sensitive safety edge right left door",
+  "PE0065": "program for M20 M21 area but M25 active joint area",
+  "PE0066": "axes not aligned M25 joint area",
+  "PE0069 / PE0070": "vacuum lost missing left right table no vacuum",
+  "PE0074": "tool changer not back CU",
+  "PE0079 / PE0080": "A C axis not in home position",
+  "PE0084 / PE0085": "spindle 1 2 overcurrent current exceeded",
+  "PE0088 / PE0089": "spindle 1 2 stops speed changed",
+  "PE0096–PE0103": "timeout no spindle motor contactor M1 M4",
+  "PE0106 / PE0107": "door right left opening timeout",
+  "PE0111 / PE0112": "vacuum right left timeout valve no confirmation",
+  "PE0113–PE0115": "tool magazine indexer step origin error",
+  "PE0116 / PE0117": "hood up down timeout",
+  "PE0118 / PE0119": "indexer 0 90 degrees timeout",
+  "PE0121 / PE0122": "tool change sledge forward back timeout CU",
+  "PE0124 / PE0125": "tool change piston forward back timeout",
+  "PE0126 / PE0127": "auxiliary hood up down timeout",
+  "PE0128": "tool M1 not unlocked unclamp",
+  "PE0129 / PE0133 / PE0134 / PE0135": "tool M1 lock unlock clamp unclamp clamped timeout",
+  "PE0131": "tool not clamped properly",
+  "PE0130 / PE0138": "clamp closed without tool M1",
+  "PE0139–PE0142": "fixed tool changer 1 2 forward back timeout",
+  "PE0144 / PE0145": "copying unit forward back timeout",
+  "PE0148 / PE0149": "drilling boring unit up down timeout",
+  "PE0152": "RAPID tool magazine homing timeout origin",
+  "PE0153 / PE0154": "RAPID magazine out of position not reached position",
+  "PE0155": "RAPID magazine not calibrated moved",
+  "PE0157": "program loading timeout",
+  "PE0229": "SlaCAN CAN node error EMCY SDO slave",
+  "AX1006": "axis 3 feedback encoder",
+  "PE0160–PE0190": "inverter fault overcurrent ground fault short circuit phase loss DC bus overvoltage undervoltage overheat fuse EEPROM speed encoder torque motor overload communication",
+  "PM0000": "reset in progress",
+  "PM0001": "collision tool too big",
+  "PM0002": "CN reset required",
+  "PM0003": "lubricant low grease reservoir",
+  "PM0004 / PM0005": "handwheel active HHU",
+  "PM0006 / PM0007": "speed feed zero override",
+  "PM0008": "auxiliary hood obstacle detected",
+  "PM0009": "slow jog manual",
+  "PM0010": "homing in progress",
+  "PM0011": "step positioning",
+  "PM0012": "saving PLC settings",
+  "PM0013": "cut stopped Y zero",
+  "PM0014": "unknown cone tool holder",
+  "PM0016 / PM0042": "tool magazine not back",
+  "PM0017": "RAPID homing in progress",
+  "PM0020": "axes not homed",
+  "PM0021": "no cone in spindle no tool",
+  "PM0023": "waiting spindle speed up",
+  "PM0025": "feed hold spindle waiting speed",
+  "PM0026": "motors off motor off",
+  "PM0027, PM0029–PM0031": "gantry alignment setup mode",
+  "PM0028": "lubrication in progress",
+  "PM0032": "automatic cycle stopped",
+  "PM0033": "obstacle bumper",
+  "PM0034 / PM0035": "mat door open right left",
+  "PM0036 / PM0037": "panel right left not clamped vacuum pedal",
+  "PM0038 / PM0039": "A C axis blocks drilling unit",
+  "PM0040": "A axis hood interference",
+  "PM0041": "A C not in position",
+  "PM0043 / PM0044": "fixed tool changer 2 not in position not back",
+  "PM0048": "waiting signal G292",
+  "PM0049": "waiting area reservation",
+  "PM0050": "end of list",
+  "PM0051": "next program not ready",
+  "PM0053": "tool change in progress",
+  "PM0057": "waiting spindle stop",
+  "Neprisisiurbia ruošinys": "vacuum not holding workpiece",
+  "Neveikia prispaudėjai": "clamps not working",
+  "Įrankis neatsifiksuoja": "tool not released unclamp",
+  "Revolveris klysta": "tool magazine wrong position",
+  "Neina ašys": "axes not moving",
+  "Staklės neįsijungia po avarinio": "machine not starting after emergency",
+  "Neįsisuka HITECO (automatinis)": "spindle not starting HITECO",
+  "Neįsisuka ELTE (rankinis)": "spindle not starting ELTE manual",
+  "Šnypščia oras": "air leak hissing"
+};
+
+(function(){
+  /* Skiltis „Gedimai“: Paieška · Sąrašas · Registras · Sprendimai; paspaudus kodą — Aprašymas.
+     Registras kol kas saugomas naršyklėje (localStorage), vėliau — lentelės lape. */
+  const view=document.getElementById('fltView'), navEl=document.getElementById('fltNav'),
+        qWrap=document.getElementById('fltSearch'), qEl=document.getElementById('fltQ'),
+        tabsEl=document.getElementById('fltTabs'), out=document.getElementById('fltOut'),
+        hint=document.getElementById('fltHint');
+  const K_ZUR='cnc_gedimu_zurnalas';
+  /* Įrašas: {id, g – kodo kortelės raktas, k – tikslus kodas, p – kas atsitiko,
+     s – kaip išspręsta, at – ISO laikas, who – vartotojas} */
+  let zur=(load(K_ZUR,[])||[]).filter(e => e && e.id && e.g && e.at);
+  let sec='search';     /* search | list | reg | sol | desc */
+  let back='search';    /* iš kur atidarytas aprašymas */
+  let cur=null;         /* atidaryto aprašymo kodo raktas */
+  let ltype='all';      /* sąrašo filtras: all | PE | PM | S */
+  let regCode='';       /* registro formos kodas, kai ateinama iš aprašymo */
+
+  /* Kodų intervalai paieškai: „PE0096–PE0103“, „PE0129 / PE0133“, „PM0027, PM0029–PM0031“. */
+  GEDIMAI.forEach(g => {
+    g.rng=[];
+    const re=/(P[EM]|AX)(\d{4})(?:\s*[–-]\s*(?:P[EM])?(\d{4}))?/g; let m;
+    while((m=re.exec(g.k))) g.rng.push([m[1], +m[2], m[3] ? +m[3] : +m[2]]);
+    g.txt=norm([g.k, g.r, g.d||'', g.z||''].join(' '));
+    g.en=norm([g.e||'', GEDIMAI_EN[g.k]||''].join(' '));
+    g.words=g.txt.split(/[^a-z0-9]+/).filter(Boolean);
+    g.enw=g.en.split(/[^a-z0-9]+/).filter(Boolean);
+  });
+  const byKey = k => GEDIMAI.find(g => g.k===k);
+  /* Lietuviški linksniai: „oras“ turi rasti „oro“, „durys“ — „durų“. Todėl lietuviškas žodis
+     lyginamas pagal pradžią be galūnės (iki 4 raidžių — pirmos 2, ilgesniam — be 2 paskutinių).
+     Angliškas — pagal visą įvestą žodį (kitaip „oras“ rastų „or“, „origin“). */
+  const stem = w => (w.length<=2 || /\d/.test(w)) ? w : w.length<=4 ? w.slice(0,2) : w.slice(0,-2);
+  const hit = (g, w) => g.txt.includes(w) || g.words.some(x => x.startsWith(stem(w)))
+                        || g.enw.some(x => x.startsWith(w));
+
+  /* Kodo paieška: „69“, „pe69“, „PE0069“, „pe 0069“, „AX1006“. Kodas atpažįstamas ir visoje
+     ekrano eilutėje: „PE0131 Tool not clamped properly“. Kodo nėra sąraše — ieškoma žodžiais. */
+  function codeOf(q){
+    const s=norm(q);
+    let m=s.replace(/\s+/g,'').match(/^(pe|pm|ax)?0*(\d{1,4})$/);
+    if(!m) m=s.match(/\b(pe|pm|ax)\s*0*(\d{1,4})\b/);
+    return m ? {p: m[1] ? m[1].toUpperCase() : null, n: +m[2]} : null;
+  }
+  const inRng = (g, c) => g.rng.some(([p,a,b]) => (!c.p || p===c.p) && c.n>=a && c.n<=b);
+  const byCode = c => GEDIMAI.filter(g => inRng(g, c));
+  /* Žodžiai: iki 2 žodžių — turi atitikti visi; ilgesnė frazė (pvz. nukopijuota iš ekrano) —
+     bent 60 % žodžių, geriausi atitikmenys pirmi. Trumpi angliški jungtukai nesiskaičiuoja. */
+  const STOP=new Set(['the','of','a','an','in','on','to','is','not','for','and','or','properly']);
+  function byWords(q){
+    let w=norm(q).trim().split(/[^a-z0-9]+/).filter(Boolean);
+    if(w.length>2) w=w.filter(x => !STOP.has(x));
+    if(!w.length) return [];
+    const need = w.length<=2 ? w.length : Math.ceil(w.length*0.6);
+    /* Jei visa frazė sutampa su tiksliu ekrano tekstu (lauke e) — tas įrašas pirmas. */
+    const phrase = norm(q).replace(/[^a-z0-9]+/g,' ').trim();
+    const exact = g => g.e && norm(g.e).replace(/[^a-z0-9]+/g,' ').includes(phrase) ? 100 : 0;
+    return GEDIMAI.map(g => ({g, n: w.filter(x => hit(g, x)).length}))
+      .filter(o => o.n>=need).map(o => ({g:o.g, s:o.n+exact(o.g)}))
+      .sort((a,b) => b.s-a.s).map(o => o.g);
+  }
+  function find(q){
+    const c=codeOf(q);
+    if(c){ const r=byCode(c); if(r.length) return r; }
+    return byWords(q.replace(/\b(pe|pm|ax)\s*\d{1,4}\b/ig, ' '));
+  }
+  /* Tikslus kodas registrui: jei ieškota kodu — tas kodas, kitaip pirmas kortelės kodas. */
+  function exactCode(g){
+    const c=codeOf(qEl.value);
+    if(c && g.rng.length){
+      const r=g.rng.find(([p,a,b]) => (!c.p || p===c.p) && c.n>=a && c.n<=b);
+      if(r) return r[0]+String(c.n).padStart(4,'0');
+    }
+    return g.rng.length ? g.rng[0][0]+String(g.rng[0][1]).padStart(4,'0') : g.k;
+  }
+  /* Laisvai įvestą kodą susiejame su kortele, jei toks kodas yra sąraše. */
+  function cardKeyFor(k){
+    const c=codeOf(k);
+    if(c){ const g=GEDIMAI.find(g => inRng(g, c)); if(g) return g.k; }
+    const g=GEDIMAI.find(g => norm(g.k)===norm(k));
+    return g ? g.k : k;
+  }
+
+  const when = iso => { const d=new Date(iso); return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes()); };
+  const newest = (a,b) => b.at.localeCompare(a.at);
+  const cls = g => g.t==='PE' ? 'pe' : g.t==='PM' ? 'pm' : 'sy';
+  const lab = g => g.t==='PE' ? 'Aliarmas' : g.t==='PM' ? 'Pranešimas' : 'Simptomas';
+  const entsOf = k => zur.filter(e => e.g===k).sort(newest);
+
+  const NAV=[['search','Paieška'],['list','Sąrašas'],['reg','Registras'],['sol','Sprendimai']];
+  navEl.innerHTML = NAV.map(([v,l]) => `<button type="button" data-s="${v}">${l}</button>`).join('');
+  const TYPES=[['all','Visi'],['PE','Aliarmai PE'],['PM','Pranešimai PM'],['S','Simptomai']];
+  tabsEl.innerHTML = TYPES.map(([v,l]) => `<button type="button" data-t="${v}">${l}</button>`).join('');
+
+  /* ---------- trumpa eilutė sąrašui ir paieškai ---------- */
+  function row(g){
+    const ents=entsOf(g.k), n=ents.length, sol=ents.some(e => e.s);
+    return `<button type="button" class="fline ${cls(g)}" data-open="${esc(g.k)}">
+      <b class="fkod">${esc(g.k)}</b><span class="fr">${esc(g.r)}</span>
+      ${n ? `<span class="fcnt${sol ? ' ok' : ''}" title="Registre: ${n}">${n}</span>` : ''}
+    </button>`;
+  }
+
+  /* ---------- registro įrašas ---------- */
+  function ent(e, withCode){
+    return `<div class="fent" data-id="${esc(e.id)}">
+      <div class="fent-top">${withCode ? `<button type="button" class="fkodl" data-open="${esc(e.g)}">${esc(e.k)}</button>` : `<b>${esc(e.k)}</b>`}
+        <span>${when(e.at)}${e.who ? ' · '+esc(e.who) : ''}</span>
+        <button type="button" class="fdel" aria-label="Ištrinti įrašą">&times;</button></div>
+      ${e.p ? `<div class="fent-p"><span class="fmini">Kas atsitiko</span>${esc(e.p)}</div>` : ''}
+      ${e.s ? `<div class="fent-p fent-s"><span class="fmini">Kaip išspręsta</span>${esc(e.s)}</div>` : ''}
+    </div>`;
+  }
+
+  /* ---------- aprašymas: vieno kodo puslapis ---------- */
+  function desc(g, withBack){
+    const ents=entsOf(g.k), sols=ents.filter(e => e.s);
+    return `${withBack ? '<button type="button" class="fback">&larr; Atgal</button>' : ''}
+    <div class="fcard ${cls(g)}">
+      <div class="fhead"><b class="fkod">${esc(g.k)}</b><span class="ftip">${lab(g)}</span></div>
+      ${g.e ? `<div class="fscr">${esc(g.e)}</div>` : ''}
+      <h3 class="fsec">Aprašymas</h3>
+      <div class="frez">${esc(g.r)}</div>
+      ${g.n ? `<div class="fnone">Šio kodo instrukcijoje nėra — aprašymas pagal ekrano tekstą ir panašius kodus</div>` : ''}
+      ${g.z ? `<div class="frow"><span class="flab">${g.t==='S' ? 'Kur žiūrėti pirmiausia' : 'Kur žiūrėti'} <i>${g.p ? 'schema + patirtis' : 'schema'}</i></span>${esc(g.z)}</div>` : ''}
+      <h3 class="fsec">Sprendimas</h3>
+      ${g.d ? `<div class="frow${g.x ? ' fx' : ''}"><span class="flab">Pagal instrukciją <i>${g.n ? 'ne iš instrukcijos' : 'instrukcija'}</i></span>${esc(g.d)}</div>`
+            : '<div class="frow fmuted">Instrukcijoje veiksmų nenurodyta — tai tik informacinis pranešimas.</div>'}
+      <div class="frow"><span class="flab">Mūsų sprendimai <i>registras</i></span>
+        ${sols.length ? sols.map(e => `<div class="fsol">${esc(e.s)}<span>${when(e.at)}${e.who ? ' · '+esc(e.who) : ''}</span></div>`).join('')
+                      : '<span class="fmuted">Dar nėra. Atsiras, kai registre įrašysi „Kaip išspręsta“.</span>'}
+      </div>
+      <h3 class="fsec">Registras <span class="fcnt2">${ents.length}</span></h3>
+      ${ents.length ? ents.map(e => ent(e, false)).join('') : '<div class="frow fmuted">Šis gedimas dar neregistruotas.</div>'}
+      <button type="button" class="freg" data-reg="${esc(g.k)}">+ Užregistruoti gedimą</button>
+    </div>`;
+  }
+
+  /* ---------- registras ---------- */
+  function regView(){
+    const all=zur.slice().sort(newest);
+    return `<div class="pcard fnew">
+      <form class="fform" id="fltForm">
+        <label>Kodas arba simptomas</label>
+        <input name="k" autocomplete="off" spellcheck="false" maxlength="60" placeholder="PE0069" value="${esc(regCode)}">
+        <label>Kas atsitiko</label>
+        <textarea name="p" maxlength="1000" placeholder="Pvz. per Tanga atlošą sustojo, dešinėje dingo vakuumas"></textarea>
+        <label>Kaip išspręsta <span class="fopt">(jei dar neišspręsta — palik tuščią)</span></label>
+        <textarea name="s" maxlength="1000" placeholder="Pvz. atsilaisvino padelio žarna — užveržiau, Reset"></textarea>
+        <div class="fform-row"><button type="submit" class="fsave">Įrašyti į registrą</button></div>
+      </form></div>
+      <h3 class="fsec fsec-out">Įrašai <span class="fcnt2">${all.length}</span></h3>
+      ${all.length ? all.map(e => ent(e, true)).join('') : '<p class="emptyhint">Registre dar nėra įrašų.</p>'}`;
+  }
+
+  /* ---------- sprendimai: kodai, kuriems turime savo sprendimų ---------- */
+  function solView(){
+    const keys=[...new Set(zur.filter(e => e.s).sort(newest).map(e => e.g))];
+    if(!keys.length) return '<p class="emptyhint">Dar nėra užrašytų sprendimų. Registre prie gedimo įrašyk „Kaip išspręsta“ — sprendimas atsiras čia ir kodo aprašyme.</p>';
+    return keys.map(k => {
+      const g=byKey(k), sols=zur.filter(e => e.g===k && e.s).sort(newest);
+      return `<div class="pcard fsolcard">
+        ${g ? row(g) : `<div class="fline"><b class="fkod">${esc(k)}</b><span class="fr">Kodo sąraše nėra</span></div>`}
+        ${sols.map(e => `<div class="fsol">${esc(e.s)}<span>${esc(e.k)} · ${when(e.at)}${e.who ? ' · '+esc(e.who) : ''}</span></div>`).join('')}
+      </div>`;
+    }).join('');
+  }
+
+  /* ---------- piešimas ---------- */
+  function render(){
+    navEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s===(sec==='desc' ? back : sec)));
+    qWrap.hidden = (sec!=='search');
+    tabsEl.hidden = (sec!=='list');
+    tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t===ltype));
+
+    if(sec==='desc'){
+      const g=byKey(cur);
+      hint.textContent='';
+      out.innerHTML = g ? desc(g, true) : '';
+      return;
+    }
+    if(sec==='list'){
+      const list = ltype==='all' ? GEDIMAI : GEDIMAI.filter(g => g.t===ltype);
+      hint.textContent = `Kodų: ${list.length}. Paspausk kodą — atsidarys aprašymas ir sprendimai. Skaičius dešinėje — kiek kartų registruota (žalias — yra sprendimas).`;
+      out.innerHTML = list.map(row).join('');
+      return;
+    }
+    if(sec==='reg'){
+      hint.textContent='Registras kol kas saugomas tik šiame įrenginyje (naršyklėje). Bendras visiems — kitame etape.';
+      out.innerHTML = regView();
+      return;
+    }
+    if(sec==='sol'){
+      hint.textContent='Kaip mes išsprendėme — iš registro įrašų „Kaip išspręsta“. Naujausi viršuje.';
+      out.innerHTML = solView();
+      return;
+    }
+    /* paieška */
+    const q=qEl.value.trim();
+    if(!q){
+      hint.textContent='Ekrane raudoni pranešimai — aliarmai (PE), mėlyni — įspėjimai (PM). Įvesk kodą (69, PE0069), žodį lietuviškai ar angliškai arba visą ekrano eilutę.';
+      out.innerHTML='';
+      return;
+    }
+    const list=find(q);
+    if(!list.length){
+      hint.textContent='Nieko nerasta. Šio kodo sąraše gali nebūti — užregistruok jį registre su visu ekrano tekstu.';
+      out.innerHTML=`<button type="button" class="freg" data-reg="">+ Užregistruoti „${esc(q)}“</button>`;
+      return;
+    }
+    if(list.length===1){ hint.textContent=''; out.innerHTML=desc(list[0], false); return; }
+    hint.textContent=`Rasta: ${list.length}. Paspausk kodą — atsidarys aprašymas.`;
+    out.innerHTML=list.map(row).join('');
+  }
+
+  function openDesc(k){ if(sec!=='desc') back=sec; sec='desc'; cur=k; render(); window.scrollTo(0,0); }
+  function go(s){ sec=s; render(); window.scrollTo(0,0); }
+
+  navEl.addEventListener('click', e => {
+    const b=e.target.closest('button[data-s]'); if(!b) return;
+    if(b.dataset.s!=='reg') regCode='';
+    go(b.dataset.s);
+  });
+  tabsEl.addEventListener('click', e => {
+    const b=e.target.closest('button[data-t]'); if(!b) return;
+    ltype=b.dataset.t; render();
+  });
+  qEl.addEventListener('input', render);
+
+  out.addEventListener('click', e => {
+    const op=e.target.closest('[data-open]');
+    if(op){ if(byKey(op.dataset.open)) openDesc(op.dataset.open); return; }
+    if(e.target.closest('.fback')){ go(back); return; }
+    const rg=e.target.closest('[data-reg]');
+    if(rg){
+      const g=byKey(rg.dataset.reg);
+      regCode = g ? exactCode(g) : qEl.value.trim().slice(0,60);
+      go('reg');
+      const f=document.getElementById('fltForm'); if(f) f.p.focus();
+      return;
+    }
+    const del=e.target.closest('.fdel');
+    if(del){
+      const id=del.closest('.fent').dataset.id;
+      if(confirm('Ištrinti šį registro įrašą?')){ zur=zur.filter(x => x.id!==id); save(K_ZUR, zur); render(); }
+    }
+  });
+
+  out.addEventListener('submit', e => {
+    e.preventDefault();
+    const f=e.target, k=f.k.value.trim(), p=f.p.value.trim(), s=f.s.value.trim();
+    if(!k){ f.k.focus(); return; }
+    if(!p && !s){ f.p.focus(); return; }
+    const key=cardKeyFor(k);
+    zur.push({id:'z'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
+              g:key, k:k, p:p, s:s, at:new Date().toISOString(), who: auth ? auth.vardas : ''});
+    save(K_ZUR, zur);
+    regCode='';
+    if(byKey(key)){ back='reg'; sec='desc'; cur=key; render(); window.scrollTo(0,0); }
+    else render();
+  });
+
+  function show(){ render(); }
+  window.CncGedimai = {show: show};
 })();
 
 /* ---------- prisijungimo langas ---------- */
