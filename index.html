@@ -405,6 +405,8 @@ h2.times-h2{display:flex;align-items:center;justify-content:space-between;gap:10
 #calcView .fld3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #calcView .fld3 .chk{padding:11px 8px;justify-content:center}
 #calcView .fld[hidden]{display:none}
+#calcView .cwarn{color:var(--alert);font:700 12.5px 'Archivo',sans-serif;margin:-2px 0 10px;line-height:1.35}
+#calcView .cwarn[hidden]{display:none}
 .podfile{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);margin:-4px 0 8px}
 .podst{float:right;font:700 13px 'IBM Plex Mono',monospace;background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px}
 /* ===== Stalų katalogas ===== */
@@ -710,9 +712,18 @@ body.scrolled #calcView .calcbar .chk{padding:6px 6px;font-size:14px}
         <input id="cIlgis" type="number" inputmode="numeric" step="1" value="1200"></div>
       <div class="fld" id="cPlotisWrap"><label for="cPlotis">Stalo plotis</label>
         <input id="cPlotis" type="number" inputmode="numeric" step="1" value="1200"></div>
+      <div class="fld" id="cVardasWrap" hidden><label for="cVardas">Stalo pavadinimas</label>
+        <select id="cVardas">
+          <option value="Stačiakampis" selected>Stačiakampis (40)</option>
+          <option value="Arlo">Arlo (50)</option>
+          <option value="Arteon">Arteon (60)</option>
+          <option value="Brodvėjus">Brodvėjus (40)</option>
+          <option value="Bormio">Bormio (20)</option>
+          <option value="Malawi">Malawi (40)</option>
+        </select></div>
       <div class="fld" id="cKantasWrap"><label for="cKantas">Kanto Nr</label>
         <select id="cKantas">
-          <option value="2">Nr 2 (40)</option>
+          <option value="2">Nr 2 (16)</option>
           <option value="7">Nr 7 (32)</option>
           <option value="8">Nr 8 (32)</option>
           <option value="15">Nr 15 (16)</option>
@@ -730,6 +741,7 @@ body.scrolled #calcView .calcbar .chk{padding:6px 6px;font-size:14px}
           <option value="600">600</option>
         </select></div>
     </div>
+    <p class="cwarn" id="cK2Warn" hidden>Nr 2 = 16 mm pagal naują lentelę — patikslinti pas kolegas.</p>
     <label class="chk" id="cTangaWrap" hidden><input type="checkbox" id="cTanga"><span>Tanga stalas (Nr 24 → 40 mm)</span></label>
     <label class="chk talk" id="cStorisWrap" hidden><input type="checkbox" id="cStoris"><span>Storis 36 mm (Nr 30 → 40 mm)</span></label>
   </div>
@@ -760,16 +772,23 @@ body.scrolled #calcView .calcbar .chk{padding:6px 6px;font-size:14px}
 </main>
 
 <button id="versionBtn" class="version-btn" type="button" aria-haspopup="dialog" aria-controls="versionModal">
-  <b>v1.12.1</b> · 2026-12-01
+  <b>v1.13.0</b> · 2026-12-16
 </button>
 <div id="versionModal" class="version-modal" role="dialog" aria-modal="true" aria-labelledby="versionTitle" hidden>
   <div class="version-panel">
     <div class="version-head">
       <div>
         <h2 id="versionTitle">Pakeitimų istorija</h2>
-        <p id="versionCurrent">v1.12.1 · 2026-12-01 22:15</p>
+        <p id="versionCurrent">v1.13.0 · 2026-12-16 08:40</p>
       </div>
       <button id="versionClose" class="version-close" type="button" aria-label="Uždaryti pakeitimų istoriją">&times;</button>
+    </div>
+    <div class="release">
+      <div class="release-top"><b>v1.13.0</b><time datetime="2026-12-16T08:40">2026-12-16 08:40</time></div>
+      <ul>
+        <li><b>Stačiakampiams — stalo pavadinimas vietoj kanto Nr.</b> Pasirinkus „Stačiakampis“, vietoj kanto Nr renkamasi stalo pavadinimas, o atmetimas imamas iš cecho lentelės: Stačiakampis 40, Arlo 50, Arteon 60, Brodvėjus 40, Bormio 20, Malawi 40 mm. Apvaliems ir figūriniams stalams viskas lieka kaip buvo — pagal kanto Nr.</li>
+        <li><b>Kanto Nr 2 — 16 mm vietoj 40.</b> Pataisyta pagal naują cecho lentelę. Kol kas pažymėta raudonai: pasirinkus Nr 2, po laukeliu rodomas įspėjimas „patikslinti pas kolegas“.</li>
+      </ul>
     </div>
     <div class="release">
       <div class="release-top"><b>v1.12.1</b><time datetime="2026-12-01T22:15">2026-12-01 22:15</time></div>
@@ -2743,14 +2762,18 @@ window.FIG_STALAI = [["Aimete","Aimete 1952x852","001_aimeTE_1952x852",1952,852,
    Apvalaus stalo pusėlė sąmoningai rodoma vienu matmeniu. */
 (function(){
   "use strict";
-  var KANTAI={2:40,7:32,8:32,15:16,18:40,19:40,22:40,24:32,25:40,30:32};
+  var KANTAI={2:16,7:32,8:32,15:16,18:40,19:40,22:40,24:32,25:40,30:32};
+  /* Stačiakampiai stalai – atmetimas pagal stalo pavadinimą, ne pagal kanto Nr (2026-12 lentelė) */
+  var STALAI={'Stačiakampis':40, 'Arlo':50, 'Arteon':60, 'Brodvėjus':40, 'Bormio':20, 'Malawi':40};
   var mode='intarpas';
   var $=function(id){return document.getElementById(id);};
   if(!$('calcView')) return;
 
   var isSumba = function(){ return $('cFig').checked && $('cModel').value==='Sumba'; };
+  var isStac = function(){ return $('cStac').checked; };
   function kantas(nr){
-    if(isSumba()) return 0;   // Sumba stalams kanto neatimam
+    if(isSumba()) return 0;              // Sumba stalams kanto neatimam
+    if(isStac()) return STALAI[$('cVardas').value];   // stačiakampiams — pagal stalo pavadinimą
     var k=KANTAI[nr];
     if(nr===24 && $('cTanga').checked) k=40;
     if(nr===30 && $('cStoris').checked) k=40;
@@ -2768,9 +2791,12 @@ window.FIG_STALAI = [["Aimete","Aimete 1952x852","001_aimeTE_1952x852",1952,852,
     hideTip();
     var nr=+$('cKantas').value, sumba=isSumba();
     $('cNomWrap').style.visibility = mode==='intarpas' ? '' : 'hidden';
-    $('cTangaWrap').hidden = (nr!==24 || sumba);
-    $('cStorisWrap').hidden = (nr!==30 || sumba);
-    $('cKantasWrap').hidden = sumba;   // Sumbai kantas nereikalingas
+    var stac=$('cStac').checked;
+    $('cTangaWrap').hidden = (nr!==24 || sumba || stac);
+    $('cStorisWrap').hidden = (nr!==30 || sumba || stac);
+    $('cK2Warn').hidden = (nr!==2 || sumba || stac);
+    $('cKantasWrap').hidden = sumba || stac;   // Sumbai ir stačiakampiams kanto Nr nereikia
+    $('cVardasWrap').hidden = !stac;           // stačiakampiams — stalo pavadinimas
     // Sumba: tik du fiksuoti dydžiai ir niekada su intarpu
     $('cDydisWrap').hidden = !sumba;
     $('cIlgisWrap').hidden = sumba;
@@ -2805,12 +2831,14 @@ window.FIG_STALAI = [["Aimete","Aimete 1952x852","001_aimeTE_1952x852",1952,852,
       html += row('Intarpo ilgis', mm((plotis-k)+1), ['('+(apv?mS:'stalo plotis')+' − kantas) + 1', '('+n1(plotis)+' − '+kS+') + 1 = '+n1((plotis-k)+1)]);
       html += row('Intarpo plotis', mm(nom-6), ['intarpo nominalus − 6', n1(nom)+' − 6 = '+n1(nom-6)]);
     }
-    var kf;
+    var kf, vardas=$('cVardas').value;
     if(sumba) kf=['Sumba stalams kanto neatimam', 'įvesti matmenys = ruošinio matmenys'];
+    else if(stac) kf=['Iš stalų lentelės', vardas+' → '+kS+' mm'];
     else if(nr===24 && k===40) kf=['Kanto Nr 24 Tanga stalams', '40 mm (vietoj 32)'];
     else if(nr===30 && k===40) kf=['Kanto Nr 30, kai storis 36 mm', '40 mm (vietoj 32)'];
     else kf=['Iš kantų lentelės', 'Nr '+nr+' → '+kS+' mm'];
-    html += row(sumba ? 'Sumba' : 'Kanto Nr '+nr+' plotis', sumba ? 'kanto neatimam' : k+' mm', kf, true);
+    html += row(sumba ? 'Sumba' : stac ? vardas+' — atmetimas' : 'Kanto Nr '+nr+' plotis',
+                sumba ? 'kanto neatimam' : k+' mm', kf, true);
     $('cRes').innerHTML = html;
 
     /* ruošiniai padukų išdėstymui (ilgoji kraštinė — išilgai X, link dešiniojo stalo) */
@@ -3609,7 +3637,7 @@ window.FIG_STALAI = [["Aimete","Aimete 1952x852","001_aimeTE_1952x852",1952,852,
   }
   window.CncCatalog={show:function(){ catInit(); catRender(); }};
 
-  ['cApv','cStac','cFig','cModel','cDydis','cIlgis','cPlotis','cKantas','cNom','cTanga','cStoris'].forEach(function(id){
+  ['cApv','cStac','cFig','cModel','cDydis','cIlgis','cPlotis','cKantas','cVardas','cNom','cTanga','cStoris'].forEach(function(id){
     $(id).addEventListener('input',render); $(id).addEventListener('change',render);
   });
   render();
